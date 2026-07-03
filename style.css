@@ -1,0 +1,354 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Palette drawn from bound palm-leaf manuscripts: aged palm parchment,
+   iron-gall ink, sindoor (vermillion) used for section marks, and
+   turmeric used sparingly as a highlight — not the generic AI cream/terracotta.
+   ========================================================================== */
+:root {
+  --parchment: #F2E9D2;
+  --parchment-deep: #E9DCB8;
+  --ink: #23241E;
+  --indigo: #26314A;
+  --indigo-deep: #1B2338;
+  --vermillion: #A2402B;
+  --turmeric: #C08A2C;
+  --thread: #C9B685;
+
+  --font-display: "Tiro Devanagari Sanskrit", "Martel", serif;
+  --font-body: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari",
+               "Noto Sans Kannada", "Noto Sans Tamil", sans-serif;
+  --font-sanskrit: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif;
+
+  --radius: 3px;
+  --sidebar-w: 300px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+a { color: var(--vermillion); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--vermillion);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--indigo);
+  color: var(--parchment);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 3px solid var(--vermillion);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.3px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.site-title .sa {
+  font-family: var(--font-sanskrit);
+  font-size: 1.05rem;
+  color: var(--turmeric);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--parchment);
+  color: var(--parchment);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 180px;
+  max-width: 420px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--thread);
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.lang-switcher button {
+  background: transparent;
+  border: 1px solid var(--thread);
+  color: var(--parchment);
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+}
+
+.lang-switcher button.active {
+  background: var(--vermillion);
+  border-color: var(--vermillion);
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: flex;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: calc(100vh - 64px);
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--parchment-deep);
+  border-right: 1px solid var(--thread);
+  padding: 18px 14px;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--indigo);
+  margin: 18px 0 8px;
+  border-bottom: 1px solid var(--thread);
+  padding-bottom: 4px;
+}
+
+.sidebar h2:first-child { margin-top: 0; }
+
+.toc-item {
+  display: block;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.toc-item:hover { background: var(--parchment); }
+
+.toc-item.active {
+  background: var(--indigo);
+  color: var(--parchment);
+}
+
+.toc-item .ref-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--vermillion);
+  border: 1px solid var(--vermillion);
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-right: 6px;
+}
+
+.toc-item.active .ref-tag {
+  color: var(--turmeric);
+  border-color: var(--turmeric);
+}
+
+main {
+  flex: 1;
+  padding: 26px 34px;
+  min-width: 0;
+}
+
+/* ---------- Folio / signature element ----------
+   A reference marker styled after the string-hole used to bind
+   palm-leaf folios together — the thread motif recurs as the
+   section divider below. */
+.folio-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--indigo);
+  border: 1px solid var(--thread);
+  border-radius: 20px;
+  padding: 3px 12px 3px 6px;
+  margin-bottom: 14px;
+}
+
+.folio-marker::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--parchment);
+  border: 2px solid var(--vermillion);
+  flex-shrink: 0;
+}
+
+.thread-divider {
+  border: none;
+  height: 1px;
+  margin: 28px 0;
+  background: repeating-linear-gradient(
+    to right,
+    var(--thread) 0, var(--thread) 4px,
+    transparent 4px, transparent 10px
+  );
+}
+
+/* ---------- Entry content ---------- */
+.entry-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--indigo-deep);
+  margin: 0 0 4px;
+}
+
+.entry-title.sa-title {
+  font-family: var(--font-sanskrit);
+}
+
+.sanskrit-block {
+  font-family: var(--font-sanskrit);
+  font-size: 1.35rem;
+  background: #fff;
+  border-left: 4px solid var(--vermillion);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  margin: 18px 0;
+  color: var(--indigo-deep);
+}
+
+.commentary-block {
+  font-size: 1.02rem;
+}
+
+.commentary-block.empty {
+  color: #8a8267;
+  font-style: italic;
+}
+
+.entry-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Home / welcome ---------- */
+.welcome h1 {
+  font-family: var(--font-display);
+  color: var(--indigo-deep);
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+.welcome .sa-line {
+  font-family: var(--font-sanskrit);
+  font-size: 1.3rem;
+  color: var(--vermillion);
+  margin-bottom: 18px;
+}
+
+.work-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.work-card {
+  background: #fff;
+  border: 1px solid var(--thread);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+}
+
+.work-card:hover { border-color: var(--vermillion); }
+
+.work-card h3 {
+  font-family: var(--font-display);
+  margin: 0 0 4px;
+  color: var(--indigo-deep);
+}
+
+/* ---------- Search results ---------- */
+.search-results-list { list-style: none; padding: 0; }
+.search-results-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--thread);
+}
+.search-results-list .ref-tag {
+  font-size: 0.75rem;
+  color: var(--vermillion);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.85rem;
+  color: var(--indigo);
+  border-top: 1px solid var(--thread);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .menu-toggle { display: inline-block; }
+  .layout { position: relative; }
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    z-index: 15;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    width: 82vw;
+    max-width: 320px;
+  }
+  .sidebar.open { transform: translateX(0); }
+  main { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sidebar { transition: none; }
+}
